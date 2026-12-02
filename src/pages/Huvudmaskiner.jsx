@@ -93,6 +93,13 @@ export default function Huvudmaskiner() {
     },
   });
 
+  const statusMutation = useMutation({
+    mutationFn: ({ id, status }) => base44.entities.Huvudmaskin.update(id, { status }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['huvudmaskiner'] });
+    },
+  });
+
   const deleteMutation = useMutation({
     mutationFn: (id) => base44.entities.Huvudmaskin.delete(id),
     onSuccess: () => {
@@ -335,7 +342,12 @@ export default function Huvudmaskiner() {
                       />
                     </button>
                     <div>
-                      <h3 className="font-semibold text-lg">{maskin.name}</h3>
+                      <h3 className="font-semibold text-lg">
+                        {maskin.name}
+                        {maskin.status === 'såld' && (
+                          <span className="ml-2 align-middle text-xs bg-gray-200 text-gray-700 rounded px-2 py-0.5">Såld</span>
+                        )}
+                      </h3>
                       {maskin.typ && (
                         <span className="inline-block text-xs bg-gray-100 text-gray-600 rounded px-2 py-0.5 mb-1">{maskin.typ}</span>
                       )}
@@ -370,6 +382,18 @@ export default function Huvudmaskiner() {
                   </div>
                 </div>
                 <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    disabled={statusMutation.isPending}
+                    onClick={() =>
+                      statusMutation.mutate({
+                        id: maskin.id,
+                        status: maskin.status === 'såld' ? 'aktiv' : 'såld',
+                      })
+                    }
+                  >
+                    {maskin.status === 'såld' ? 'Markera som aktiv' : 'Markera som såld'}
+                  </Button>
                   <Button
                     variant="outline"
                     size="icon"

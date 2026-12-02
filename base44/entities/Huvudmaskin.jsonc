@@ -48,6 +48,19 @@
     },
     "notes": {
       "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aktiv",
+        "s\u00e5ld"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "aktiv",
+      "description": "Status f\u00f6r huvudmaskinen"
     }
   },
   "required": [
