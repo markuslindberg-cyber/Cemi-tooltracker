@@ -1,0 +1,91 @@
+{
+  "name": "FaktureringsMarkering",
+  "type": "object",
+  "properties": {
+    "kund_id": {
+      "type": "string",
+      "description": "Referens till Kund"
+    },
+    "kund_namn": {
+      "type": "string",
+      "description": "Kundnamn vid markeringen"
+    },
+    "manad": {
+      "type": "string",
+      "description": "Fakturerad kalenderm\u00e5nad (YYYY-MM)"
+    },
+    "faktureringsdatum": {
+      "type": "string",
+      "format": "date",
+      "description": "Datum d\u00e5 fakturan skapades"
+    },
+    "fakturanummer": {
+      "type": "string",
+      "nullable": true,
+      "description": "Valfritt fakturanummer"
+    }
+  },
+  "required": [
+    "kund_id",
+    "manad",
+    "faktureringsdatum"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin_lokalv\u00e5rd"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "\u00e4gare"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin_lokalv\u00e5rd"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "\u00e4gare"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin_lokalv\u00e5rd"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "\u00e4gare"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin_lokalv\u00e5rd"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "\u00e4gare"
+          }
+        }
+      ]
+    }
+  }
+}

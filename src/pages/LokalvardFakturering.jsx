@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import CustomerMonths from '@/components/lokalvard/CustomerMonths';
+import FaktureraMarkeraDialog from '@/components/lokalvard/FaktureraMarkeraDialog';
 import { base44 } from '@/api/base44Client';
 import { mergeCheckoutAsUttag, buildArtikelMap } from '@/lib/mergeCheckoutAsUttag';
 import { Button } from '@/components/ui/button';
@@ -35,6 +37,47 @@ export default function LokalvardFakturering() {
   const [expandedCustomers, setExpandedCustomers] = useState({});
   const [markupPercent, setMarkupPercent] = useState(DEFAULT_MARKUP_PERCENT);
   const markup = 1 + (markupPercent / 100);
+  const [view, setView] = useState('ofakturerat');
+  const [selectedKeys, setSelectedKeys] = useState([]);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const queryClient = useQueryClient();
+
+  const { data: markeringar = [] } = useQuery({
+    queryKey: ['faktureringsMarkeringar'],
+    queryFn: () => base44.entities.FaktureringsMarkering.list(null, 10000),
+  });
+  const billedMap = useMemo(() => {
+    const m = {};
+    markeringar.forEach(x => { m[`${x.kund_id}|${x.manad}`] = x; });
+    return m;
+  }, [markeringar]);
+
+  const toggleKey = (key) => setSelectedKeys(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
+
+  const handleMark = async ({ faktureringsdatum, fakturanummer }) => {
+    setSaving(true);
+    const fresh = await base44.entities.FaktureringsMarkering.list(null, 10000);
+    const existing = new Set(fresh.map(x => `${x.kund_id}|${x.manad}`));
+    const records = selectedKeys
+      .filter(k => !existing.has(k))
+      .map(k => {
+        const [kund_id, manad] = k.split('|');
+        const kund = kundeMap[kund_id];
+        return { kund_id, kund_namn: kund?.namn || '', manad, faktureringsdatum, fakturanummer };
+      });
+    if (records.length) await base44.entities.FaktureringsMarkering.bulkCreate(records);
+    await queryClient.invalidateQueries({ queryKey: ['faktureringsMarkeringar'] });
+    setSelectedKeys([]);
+    setDialogOpen(false);
+    setSaving(false);
+  };
+
+  const handleUnmark = async (markering) => {
+    if (!window.confirm(`Ta bort fakturamarkeringen för ${markering.kund_namn || ''} ${markering.manad}?`)) return;
+    await base44.entities.FaktureringsMarkering.delete(markering.id);
+    await queryClient.invalidateQueries({ queryKey: ['faktureringsMarkeringar'] });
+  };
 
   const { data: rawData, isLoading } = useQuery({
     queryKey: ['faktureringsData'],
@@ -93,7 +136,9 @@ export default function LokalvardFakturering() {
     const filtered = uttag.filter(u => {
       const periodOk = selectedPeriods.length === 0 || selectedPeriods.includes(u.manad);
       const customerOk = selectedCustomerIds.length === 0 || selectedCustomerIds.includes(u.kund_id);
-      return periodOk && customerOk;
+      if (!periodOk || !customerOk) return false;
+      const billed = !!billedMap[`${u.kund_id}|${u.manad}`];
+      return view === 'fakturerat' ? billed : !billed;
     });
 
     // customer_id → { namn, articles: { artikel_id → { benamning, antal, inkopspris, totalKostnad } } }
@@ -106,10 +151,12 @@ export default function LokalvardFakturering() {
           kund_id: u.kund_id,
           namn: kund?.namn || u.kund_namn || 'Okänd',
           articles: {},
+          months: new Set(),
           totalKostnad: 0,
         };
       }
       const cust = map[u.kund_id];
+      if (u.manad) cust.months.add(u.manad);
       (u.artiklar || []).forEach(a => {
         // Resolve the real article name: prefer stored benamning, then lookup by id/streckkod
         const rawName = a.benamning || a.artikel_namn || '';
@@ -136,11 +183,12 @@ export default function LokalvardFakturering() {
     return Object.values(map)
       .map(c => ({
         ...c,
+        months: [...c.months].sort(),
         articles: Object.values(c.articles).sort((a, b) => b.totalKostnad - a.totalKostnad),
         forslagetPris: c.totalKostnad * markup,
       }))
       .sort((a, b) => b.totalKostnad - a.totalKostnad);
-  }, [uttag, selectedPeriods, selectedCustomerIds, kundeMap, artikelPrisMap, artikelNamnMap, markup]);
+  }, [uttag, selectedPeriods, selectedCustomerIds, kundeMap, artikelPrisMap, artikelNamnMap, markup, billedMap, view]);
 
   const grandTotalKostnad = aggregated.reduce((s, c) => s + c.totalKostnad, 0);
   const grandTotalForslaget = grandTotalKostnad * markup;
@@ -213,6 +261,34 @@ export default function LokalvardFakturering() {
           </Button>
         )}
       </div>
+
+      {/* Billing view toggle */}
+      <div className="flex items-center gap-2 flex-wrap">
+        <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+          {[['ofakturerat', 'Ej fakturerat'], ['fakturerat', 'Fakturerat']].map(([v, label]) => (
+            <button
+              key={v}
+              onClick={() => { setView(v); setSelectedKeys([]); }}
+              className={cn('px-3 py-1.5 text-sm font-medium', view === v ? 'bg-[#8B1E1E] text-white' : 'bg-white dark:bg-gray-900 text-gray-600')}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {view === 'ofakturerat' && selectedKeys.length > 0 && (
+          <Button onClick={() => setDialogOpen(true)} className="bg-[#8B1E1E] hover:bg-[#7a1919]">
+            Markera {selectedKeys.length} kundmånader som fakturerade
+          </Button>
+        )}
+      </div>
+      <FaktureraMarkeraDialog
+        key={String(dialogOpen)}
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        count={selectedKeys.length}
+        saving={saving}
+        onConfirm={handleMark}
+      />
 
       {/* Markup setting */}
       <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm px-4 py-3 flex items-center gap-3 flex-wrap">
@@ -348,6 +424,14 @@ export default function LokalvardFakturering() {
                     </div>
                   </div>
                 </button>
+                <CustomerMonths
+                  cust={cust}
+                  view={view}
+                  billedMap={billedMap}
+                  selectedKeys={selectedKeys}
+                  toggleKey={toggleKey}
+                  onUnmark={handleUnmark}
+                />
 
                 {/* Article details */}
                 {isOpen && (
@@ -415,7 +499,7 @@ export default function LokalvardFakturering() {
         </div>
       ) : (
         <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-          {hasFilters ? 'Inga uttag matchar de valda filtren.' : 'Inga uttag att visa.'}
+          {hasFilters ? 'Inga uttag matchar de valda filtren.' : view === 'fakturerat' ? 'Inga fakturerade kundmånader.' : 'Allt underlag är fakturerat.'}
         </div>
       )}
     </div>
