@@ -5,8 +5,19 @@ import { X } from 'lucide-react';
 
 export default function CustomerMonths({ cust, view, billedMap, selectedKeys, toggleKey, onUnmark }) {
   if (!cust.months?.length) return null;
+  const allKeys = cust.months.map((m) => `${cust.kund_id}|${m}`);
+  const allSelected = allKeys.every((k) => selectedKeys.includes(k));
+  const toggleAll = () => allKeys.forEach((k) => {
+    if (allSelected === selectedKeys.includes(k)) toggleKey(k);
+  });
   return (
     <div className="px-4 pb-3 flex flex-wrap gap-2 border-t border-gray-50 dark:border-gray-800 pt-2">
+      {view === 'ofakturerat' && (
+        <label className="flex items-center gap-1.5 text-xs font-semibold border border-[#8B1E1E]/30 text-[#8B1E1E] rounded-lg px-2 py-1 cursor-pointer hover:bg-[#8B1E1E]/5">
+          <Checkbox checked={allSelected} onCheckedChange={toggleAll} />
+          Markera alla
+        </label>
+      )}
       {cust.months.map((m) => {
         const key = `${cust.kund_id}|${m}`;
         const billed = billedMap[key];
