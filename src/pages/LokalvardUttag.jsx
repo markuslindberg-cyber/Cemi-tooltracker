@@ -41,7 +41,8 @@ export default function LokalvardUttag() {
         return { uttag: [], checkout: [], requests: [] };
       }
     },
-    refetchInterval: 2000,
+    // Hämtar om var 60:e sekund (tidigare varannan sekund, vilket laddade all historik om och om igen)
+    refetchInterval: 60000,
   });
 
   const { containerRef, isPulling, pullDistance, PULL_THRESHOLD } = usePullToRefresh(
@@ -77,6 +78,16 @@ export default function LokalvardUttag() {
     return map;
   }, [artiklar]);
 
+  // Snabbuppslag på benämning (första träffen vinner) – ersätter linjär sökning per rad
+  const artikelByName = useMemo(() => {
+    const map = {};
+    artiklar.forEach(a => {
+      const key = a.benamning?.toLowerCase();
+      if (key && !map[key]) map[key] = a;
+    });
+    return map;
+  }, [artiklar]);
+
   const uttag = useMemo(() => {
     const processedUttag = (uttagData.uttag || []).map(u => ({
       ...u,
@@ -105,11 +116,7 @@ export default function LokalvardUttag() {
         if (!foundArtikel && item.barcode) foundArtikel = artikelMap[item.barcode];
         if (!foundArtikel && item.name) {
           // Try searching by benamning (name)
-          const nameKey = Object.keys(artikelMap).find(key => {
-            const a = artikelMap[key];
-            return a && a.benamning?.toLowerCase() === item.name?.toLowerCase();
-          });
-          if (nameKey) foundArtikel = artikelMap[nameKey];
+          foundArtikel = artikelByName[item.name.toLowerCase()];
         }
         
         const pris = foundArtikel?.pris || item.price || 0;
@@ -145,7 +152,7 @@ export default function LokalvardUttag() {
     }) || [];
     
     return [...processedUttag, ...checkoutAsUttag].sort((a, b) => new Date(b.datum) - new Date(a.datum));
-  }, [uttagData, artikelMap]);
+  }, [uttagData, artikelMap, artikelByName]);
 
   const { data: personal = [] } = useQuery({
     queryKey: ['teamMembers'],
