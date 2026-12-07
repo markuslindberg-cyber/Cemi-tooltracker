@@ -245,7 +245,7 @@ export default function Transfers() {
   });
 
   const pendingForMe = loanRequests.filter(loan =>
-    loan.status === 'pending' && currentUser &&
+    loan.status === 'pending' && currentUser && loan.requested_by_email !== currentUser.email &&
     (loan.approver_email === currentUser.email || currentUser.role === 'admin' || currentUser.role === 'ägare')
   );
 
@@ -454,7 +454,7 @@ export default function Transfers() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredLoans.map((loan) => {
                   const config = loanStatusConfig[loan.status] || { label: loan.status, color: 'bg-gray-100 text-gray-700' };
-                  const needsMyAction = loan.status === 'pending' && currentUser && (loan.approver_email === currentUser.email || currentUser.role === 'admin' || currentUser.role === 'ägare');
+                  const needsMyAction = loan.status === 'pending' && currentUser && loan.requested_by_email !== currentUser.email && (loan.approver_email === currentUser.email || currentUser.role === 'admin' || currentUser.role === 'ägare');
                   return (
                     <div key={loan.id} className={`rounded-2xl shadow-sm p-5 space-y-4 ${needsMyAction ? 'border-2 border-red-400 bg-red-50 dark:bg-red-900/20 dark:border-red-700' : 'bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800'}`}>
                       <div className="flex items-start justify-between">
@@ -525,7 +525,7 @@ export default function Transfers() {
                       )}
                       <div className="pt-2 border-t border-gray-100 dark:border-gray-700 flex flex-wrap gap-2">
                         {/* Godkänn/Neka för pending lån där användaren är godkännare */}
-                        {loan.status === 'pending' && currentUser && (loan.approver_email === currentUser.email || currentUser.role === 'admin' || currentUser.role === 'ägare') && (
+                        {loan.status === 'pending' && currentUser && loan.requested_by_email !== currentUser.email && (loan.approver_email === currentUser.email || currentUser.role === 'admin' || currentUser.role === 'ägare') && (
                           <Button
                             size="sm"
                             className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-1.5"

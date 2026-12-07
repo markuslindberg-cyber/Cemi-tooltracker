@@ -261,7 +261,7 @@ export default function Dashboard() {
 
   const recentlyUsedTools = activeTools.slice(0, 6);
 
-  const requestsToApprove = user ? loanRequests.filter(r => r.approver_email === user.email && r.status === 'pending').length : 0;
+  const requestsToApprove = user ? loanRequests.filter(r => r.approver_email === user.email && r.requested_by_email !== user.email && r.status === 'pending').length : 0;
   const myLoans = user ? loanRequests.filter(r => r.assigned_to_email === user.email && r.status === 'approved').reduce((sum, r) => sum + r.tool_ids.length, 0) : 0;
   const borrowedTools = user ? loanRequests.filter(r => r.destination_location_manager_email === user.email && r.status === 'approved').reduce((sum, r) => sum + r.tool_ids.length, 0) : 0;
   const activeLoans = loanRequests.filter(r => r.status === 'approved').length;

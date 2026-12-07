@@ -98,9 +98,11 @@ export default function LoanRequests() {
 
   // Filter requests based on user role
   const myRequests = loanRequests.filter(r => r.requested_by_email === user.email);
-  const requestsToApprove = isAdmin
+  // Egna förfrågningar visas aldrig för godkännande (ingen får godkänna sin egen förfrågan)
+  const requestsToApprove = (isAdmin
     ? loanRequests.filter(r => r.status === 'pending')
-    : loanRequests.filter(r => r.approver_email === user.email && r.status === 'pending');
+    : loanRequests.filter(r => r.approver_email === user.email && r.status === 'pending'))
+    .filter(r => r.requested_by_email !== user.email);
   const myLoans = loanRequests.filter(r => r.assigned_to_email === user.email && r.status === 'approved');
   const pendingReturnConfirm = loanRequests.filter(r => (isAdmin || r.approver_email === user.email) && r.status === 'pending_return');
   // Alla lån som admin/ägare kan hantera (ägare ser alla, admin ser aktiva + godkända)
