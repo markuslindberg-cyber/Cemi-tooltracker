@@ -179,11 +179,11 @@ export default function LoanRequestModal({ isOpen, onClose }) {
         // Find the first team member with an email
         const manager = sourceLoc.team_member_ids
           .map(id => teamMembers.find(tm => tm.id === id))
-          .find(tm => tm?.email);
+          .find(tm => tm?.email && tm.email !== user?.email);
         if (manager) setSelectedApprover(manager);
       }
     }
-  }, [selectedTools, locations, teamMembers]);
+  }, [selectedTools, locations, teamMembers, user?.email]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -362,7 +362,7 @@ export default function LoanRequestModal({ isOpen, onClose }) {
                         <CommandList>
                           <CommandEmpty>Ingen person hittad</CommandEmpty>
                           <CommandGroup>
-                            {teamMembers.filter(m => m.email && m.is_active !== false).map(member => (
+                            {teamMembers.filter(m => m.email && m.is_active !== false && m.email !== user?.email).map(member => (
                               <CommandItem key={member.id} onSelect={() => { setSelectedApprover(member); setApproverOpen(false); }}>
                                 <div>
                                   <div className="font-medium">{member.name}</div>
