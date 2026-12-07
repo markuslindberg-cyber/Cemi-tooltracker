@@ -5,56 +5,57 @@ import { queryClientInstance } from '@/lib/query-client'
 import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, Outlet } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageNotFound from './lib/PageNotFound';
-import HandTools from './pages/HandTools';
-import ArbetskläderUtrustning from './pages/ArbetskläderUtrustning';
-import Inventarier from './pages/Inventarier';
-import RequestWorkwear from './pages/RequestWorkwear';
-import ArbetskläderRequestWorkwear from './pages/ArbetskläderRequestWorkwear';
-import LokalvardUttag from './pages/LokalvardUttag';
-import LokalvardNyttUttag from './pages/LokalvardNyttUttag';
-import LokalvardBegaranAttGodkanna from './pages/LokalvardBegaranAttGodkanna';
-import LokalvardKostnadPerKund from './pages/LokalvardKostnadPerKund';
-import LokalvardKunder from './pages/LokalvardKunder';
-import LokalvardLager from './pages/LokalvardLager';
-import LokalvardArtikelDetaljer from './pages/LokalvardArtikelDetaljer';
-import LokalvardInköpImport from './pages/LokalvardInköpImport';
-import LokalvardUttagImport from './pages/LokalvardUttagImport';
-import LocationDetails from './pages/LocationDetails';
-import InventoryReports from './pages/InventoryReports';
-import CheckoutReports from './pages/CheckoutReports';
-import SåldaRedskap from './pages/SåldaRedskap';
-import ServicePage from './pages/ServicePage';
-import ServiceMallar from './pages/ServiceMallar';
-import Huvudmaskiner from './pages/Huvudmaskiner';
-import LoanRequests from './pages/LoanRequests';
-import ArbetskladerBegaranAttGodkanna from './pages/ArbetskladerBegaranAttGodkanna';
-import CategoryManagement from './pages/CategoryManagement';
-import ImportHistorik from './pages/ImportHistorik';
-import ToolImport from './pages/ToolImport';
-import Papperskorg from './pages/Papperskorg';
-import NavInstellningar from './pages/NavInstellningar';
-import AdminLayoutEditor from './pages/AdminLayoutEditor';
-import LokalvardRequestArtikel from './pages/LokalvardRequestArtikel';
-import RollBehorigheter from './pages/RollBehorigheter';
-import OwnerOverview from './pages/OwnerOverview';
-import DepreciationSettings from './pages/DepreciationSettings';
-import ArbetskläderStreckkodhantering from './pages/ArbetskläderStreckkodhantering';
-import KnowledgeGraph from './pages/KnowledgeGraph';
-import LokalvardProduktstatistik from './pages/LokalvardProduktstatistik';
-import LokalvardInkopshistorik from './pages/LokalvardInkopshistorik';
-import LokalvardOmatchadeInkop from './pages/LokalvardOmatchadeInkop';
-import LokalvardFakturering from './pages/LokalvardFakturering';
-import InventeringsManual from './pages/InventeringsManual';
-import Materialbanken from './pages/Materialbanken';
-import MaterialUttagHistorik from './pages/MaterialUttagHistorik';
-import UnitsAdmin from './pages/UnitsAdmin';
-import Etiketter from './pages/Etiketter';
-import ITUtrustning from './pages/ITUtrustning';
-import MaskinHistorik from './pages/MaskinHistorik';
-import MassFlytt from './pages/MassFlytt';
+const HandTools = lazy(() => import('./pages/HandTools'));
+const ArbetskläderUtrustning = lazy(() => import('./pages/ArbetskläderUtrustning'));
+const Inventarier = lazy(() => import('./pages/Inventarier'));
+const RequestWorkwear = lazy(() => import('./pages/RequestWorkwear'));
+const ArbetskläderRequestWorkwear = lazy(() => import('./pages/ArbetskläderRequestWorkwear'));
+const LokalvardUttag = lazy(() => import('./pages/LokalvardUttag'));
+const LokalvardNyttUttag = lazy(() => import('./pages/LokalvardNyttUttag'));
+const LokalvardBegaranAttGodkanna = lazy(() => import('./pages/LokalvardBegaranAttGodkanna'));
+const LokalvardKostnadPerKund = lazy(() => import('./pages/LokalvardKostnadPerKund'));
+const LokalvardKunder = lazy(() => import('./pages/LokalvardKunder'));
+const LokalvardLager = lazy(() => import('./pages/LokalvardLager'));
+const LokalvardArtikelDetaljer = lazy(() => import('./pages/LokalvardArtikelDetaljer'));
+const LokalvardInköpImport = lazy(() => import('./pages/LokalvardInköpImport'));
+const LokalvardUttagImport = lazy(() => import('./pages/LokalvardUttagImport'));
+const LocationDetails = lazy(() => import('./pages/LocationDetails'));
+const InventoryReports = lazy(() => import('./pages/InventoryReports'));
+const CheckoutReports = lazy(() => import('./pages/CheckoutReports'));
+const SåldaRedskap = lazy(() => import('./pages/SåldaRedskap'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
+const ServiceMallar = lazy(() => import('./pages/ServiceMallar'));
+const Huvudmaskiner = lazy(() => import('./pages/Huvudmaskiner'));
+const LoanRequests = lazy(() => import('./pages/LoanRequests'));
+const ArbetskladerBegaranAttGodkanna = lazy(() => import('./pages/ArbetskladerBegaranAttGodkanna'));
+const CategoryManagement = lazy(() => import('./pages/CategoryManagement'));
+const ImportHistorik = lazy(() => import('./pages/ImportHistorik'));
+const ToolImport = lazy(() => import('./pages/ToolImport'));
+const Papperskorg = lazy(() => import('./pages/Papperskorg'));
+const NavInstellningar = lazy(() => import('./pages/NavInstellningar'));
+const AdminLayoutEditor = lazy(() => import('./pages/AdminLayoutEditor'));
+const LokalvardRequestArtikel = lazy(() => import('./pages/LokalvardRequestArtikel'));
+const RollBehorigheter = lazy(() => import('./pages/RollBehorigheter'));
+const OwnerOverview = lazy(() => import('./pages/OwnerOverview'));
+const DepreciationSettings = lazy(() => import('./pages/DepreciationSettings'));
+const ArbetskläderStreckkodhantering = lazy(() => import('./pages/ArbetskläderStreckkodhantering'));
+const KnowledgeGraph = lazy(() => import('./pages/KnowledgeGraph'));
+const LokalvardProduktstatistik = lazy(() => import('./pages/LokalvardProduktstatistik'));
+const LokalvardInkopshistorik = lazy(() => import('./pages/LokalvardInkopshistorik'));
+const LokalvardOmatchadeInkop = lazy(() => import('./pages/LokalvardOmatchadeInkop'));
+const LokalvardFakturering = lazy(() => import('./pages/LokalvardFakturering'));
+const InventeringsManual = lazy(() => import('./pages/InventeringsManual'));
+const Materialbanken = lazy(() => import('./pages/Materialbanken'));
+const MaterialUttagHistorik = lazy(() => import('./pages/MaterialUttagHistorik'));
+const UnitsAdmin = lazy(() => import('./pages/UnitsAdmin'));
+const Etiketter = lazy(() => import('./pages/Etiketter'));
+const ITUtrustning = lazy(() => import('./pages/ITUtrustning'));
+const MaskinHistorik = lazy(() => import('./pages/MaskinHistorik'));
+const MassFlytt = lazy(() => import('./pages/MassFlytt'));
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { UnitProvider } from '@/hooks/useUnitContext';
@@ -63,9 +64,16 @@ const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
 
-const LayoutWrapper = ({ children, currentPageName }) => Layout ?
-  <Layout currentPageName={currentPageName}>{children}</Layout>
+const LayoutWrapper = ({ children }) => Layout ?
+  <Layout>{children}</Layout>
   : <>{children}</>;
+
+// Visas medan en sida laddas in första gången
+const PageLoader = () => (
+  <div className="flex items-center justify-center py-24">
+    <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+  </div>
+);
 
 const PageTransition = ({ children }) => {
   const location = useLocation();
@@ -109,73 +117,72 @@ const AuthenticatedApp = () => {
   return (
     <AnimatePresence mode="wait">
       <Routes>
+      {/* En gemensam layout för alla sidor – menyn ligger kvar vid sidbyte i stället för att byggas om */}
+      <Route element={<LayoutWrapper><Suspense fallback={<PageLoader />}><Outlet /></Suspense></LayoutWrapper>}>
       <Route path="/" element={
-        <LayoutWrapper currentPageName={mainPageKey}>
           <PageTransition>
             <MainPage />
           </PageTransition>
-        </LayoutWrapper>
       } />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}
           path={`/${path}`}
           element={
-            <LayoutWrapper currentPageName={path}>
               <PageTransition>
                 <Page />
               </PageTransition>
-            </LayoutWrapper>
           }
         />
       ))}
-      <Route path="/HandTools" element={<LayoutWrapper currentPageName="HandTools"><HandTools /></LayoutWrapper>} />
-      <Route path="/locations/:locationId" element={<LayoutWrapper currentPageName="Locations"><LocationDetails /></LayoutWrapper>} />
-      <Route path="/InventoryReports" element={<LayoutWrapper currentPageName="InventoryReports"><InventoryReports /></LayoutWrapper>} />
-      <Route path="/ArbetskladerUtrustning" element={<LayoutWrapper currentPageName="ArbetskläderUtrustning"><ArbetskläderUtrustning /></LayoutWrapper>} />
-      <Route path="/Arbetsklader/CheckoutReports" element={<LayoutWrapper currentPageName="CheckoutReports"><CheckoutReports /></LayoutWrapper>} />
-      <Route path="/Inventory/SaldaRedskap" element={<LayoutWrapper currentPageName="SåldaRedskap"><SåldaRedskap /></LayoutWrapper>} />
-      <Route path="/RequestWorkwear" element={<LayoutWrapper currentPageName="RequestWorkwear"><RequestWorkwear /></LayoutWrapper>} />
-      <Route path="/ArbetskläderRequestWorkwear" element={<LayoutWrapper currentPageName="ArbetskläderRequestWorkwear"><ArbetskläderRequestWorkwear /></LayoutWrapper>} />
-      <Route path="/Inventarier" element={<LayoutWrapper currentPageName="Inventarier"><Inventarier /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Uttag" element={<LayoutWrapper currentPageName="LokalvardUttag"><LokalvardUttag /></LayoutWrapper>} />
-      <Route path="/Lokalvard/BegaranAttGodkanna" element={<LayoutWrapper currentPageName="LokalvardBegaranAttGodkanna"><LokalvardBegaranAttGodkanna /></LayoutWrapper>} />
-      <Route path="/Lokalvard/KostnadPerKund" element={<LayoutWrapper currentPageName="LokalvardKostnadPerKund"><LokalvardKostnadPerKund /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Kunder" element={<LayoutWrapper currentPageName="LokalvardKunder"><LokalvardKunder /></LayoutWrapper>} />
-      <Route path="/Lokalvard/NyttUttag" element={<LayoutWrapper currentPageName="LokalvardNyttUttag"><LokalvardNyttUttag /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Lager" element={<LayoutWrapper currentPageName="LokalvardLager"><LokalvardLager /></LayoutWrapper>} />
-      <Route path="/Lokalvard/InköpImport" element={<LayoutWrapper currentPageName="LokalvardInköpImport"><LokalvardInköpImport /></LayoutWrapper>} />
-      <Route path="/Lokalvard/UttagImport" element={<LayoutWrapper currentPageName="LokalvardUttagImport"><LokalvardUttagImport /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Artikel/:artikelnummer" element={<LayoutWrapper currentPageName="ArtikelDetaljer"><LokalvardArtikelDetaljer /></LayoutWrapper>} />
-      <Route path="/Service" element={<LayoutWrapper currentPageName="Service"><ServicePage /></LayoutWrapper>} />
-      <Route path="/ServiceMallar" element={<LayoutWrapper currentPageName="ServiceMallar"><ServiceMallar /></LayoutWrapper>} />
-      <Route path="/Huvudmaskiner" element={<LayoutWrapper currentPageName="Huvudmaskiner"><Huvudmaskiner /></LayoutWrapper>} />
-      <Route path="/Transfers" element={<LayoutWrapper currentPageName="LoanRequests"><LoanRequests /></LayoutWrapper>} />
-      <Route path="/Arbetsklader/Forfragan" element={<LayoutWrapper currentPageName="ArbetskladerForfragan"><ArbetskladerBegaranAttGodkanna /></LayoutWrapper>} />
-      <Route path="/Administration/Kategorier" element={<LayoutWrapper currentPageName="CategoryManagement"><CategoryManagement /></LayoutWrapper>} />
-      <Route path="/Administration/Papperskorg" element={<LayoutWrapper currentPageName="Papperskorg"><Papperskorg /></LayoutWrapper>} />
-      <Route path="/Lokalvard/ImportHistorik" element={<LayoutWrapper currentPageName="ImportHistorik"><ImportHistorik /></LayoutWrapper>} />
-      <Route path="/Inventory/ToolImport" element={<LayoutWrapper currentPageName="ToolImport"><ToolImport /></LayoutWrapper>} />
-      <Route path="/LokalvardRequestArtikel" element={<LayoutWrapper currentPageName="LokalvardRequestArtikel"><LokalvardRequestArtikel /></LayoutWrapper>} />
-      <Route path="/NavInstellningar" element={<LayoutWrapper currentPageName="NavInstellningar"><NavInstellningar /></LayoutWrapper>} />
-      <Route path="/AdminLayoutEditor" element={<LayoutWrapper currentPageName="AdminLayoutEditor"><AdminLayoutEditor /></LayoutWrapper>} />
-      <Route path="/Administration/RollBehorigheter" element={<LayoutWrapper currentPageName="RollBehorigheter"><RollBehorigheter /></LayoutWrapper>} />
-      <Route path="/OwnerOverview" element={<LayoutWrapper currentPageName="OwnerOverview"><OwnerOverview /></LayoutWrapper>} />
-      <Route path="/Administration/Avskrivningar" element={<LayoutWrapper currentPageName="DepreciationSettings"><DepreciationSettings /></LayoutWrapper>} />
-      <Route path="/Arbetsklader/Streckkodhantering" element={<LayoutWrapper currentPageName="ArbetskläderStreckkodhantering"><ArbetskläderStreckkodhantering /></LayoutWrapper>} />
-      <Route path="/KnowledgeGraph" element={<LayoutWrapper currentPageName="KnowledgeGraph"><KnowledgeGraph /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Produktstatistik" element={<LayoutWrapper currentPageName="LokalvardProduktstatistik"><LokalvardProduktstatistik /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Inkopshistorik" element={<LayoutWrapper currentPageName="LokalvardInkopshistorik"><LokalvardInkopshistorik /></LayoutWrapper>} />
-      <Route path="/Lokalvard/OmatchadeInkop" element={<LayoutWrapper currentPageName="LokalvardOmatchadeInkop"><LokalvardOmatchadeInkop /></LayoutWrapper>} />
-      <Route path="/Lokalvard/Fakturering" element={<LayoutWrapper currentPageName="LokalvardFakturering"><LokalvardFakturering /></LayoutWrapper>} />
-      <Route path="/Materialbanken" element={<LayoutWrapper currentPageName="Materialbanken"><Materialbanken /></LayoutWrapper>} />
-      <Route path="/Materialbanken/Uttag" element={<LayoutWrapper currentPageName="MaterialUttagHistorik"><MaterialUttagHistorik /></LayoutWrapper>} />
-      <Route path="/InventeringsManual" element={<LayoutWrapper currentPageName="InventeringsManual"><InventeringsManual /></LayoutWrapper>} />
-      <Route path="/Administration/Enheter" element={<LayoutWrapper currentPageName="UnitsAdmin"><UnitsAdmin /></LayoutWrapper>} />
-      <Route path="/Administration/Etiketter" element={<LayoutWrapper currentPageName="Etiketter"><Etiketter /></LayoutWrapper>} />
-      <Route path="/ITUtrustning" element={<LayoutWrapper currentPageName="ITUtrustning"><ITUtrustning /></LayoutWrapper>} />
-      <Route path="/Inventering/Massflytt" element={<LayoutWrapper currentPageName="MassFlytt"><MassFlytt /></LayoutWrapper>} />
-      <Route path="/Inventory/Historik" element={<LayoutWrapper currentPageName="MaskinHistorik"><MaskinHistorik /></LayoutWrapper>} />
+      <Route path="/HandTools" element={<HandTools />} />
+      <Route path="/locations/:locationId" element={<LocationDetails />} />
+      <Route path="/InventoryReports" element={<InventoryReports />} />
+      <Route path="/ArbetskladerUtrustning" element={<ArbetskläderUtrustning />} />
+      <Route path="/Arbetsklader/CheckoutReports" element={<CheckoutReports />} />
+      <Route path="/Inventory/SaldaRedskap" element={<SåldaRedskap />} />
+      <Route path="/RequestWorkwear" element={<RequestWorkwear />} />
+      <Route path="/ArbetskläderRequestWorkwear" element={<ArbetskläderRequestWorkwear />} />
+      <Route path="/Inventarier" element={<Inventarier />} />
+      <Route path="/Lokalvard/Uttag" element={<LokalvardUttag />} />
+      <Route path="/Lokalvard/BegaranAttGodkanna" element={<LokalvardBegaranAttGodkanna />} />
+      <Route path="/Lokalvard/KostnadPerKund" element={<LokalvardKostnadPerKund />} />
+      <Route path="/Lokalvard/Kunder" element={<LokalvardKunder />} />
+      <Route path="/Lokalvard/NyttUttag" element={<LokalvardNyttUttag />} />
+      <Route path="/Lokalvard/Lager" element={<LokalvardLager />} />
+      <Route path="/Lokalvard/InköpImport" element={<LokalvardInköpImport />} />
+      <Route path="/Lokalvard/UttagImport" element={<LokalvardUttagImport />} />
+      <Route path="/Lokalvard/Artikel/:artikelnummer" element={<LokalvardArtikelDetaljer />} />
+      <Route path="/Service" element={<ServicePage />} />
+      <Route path="/ServiceMallar" element={<ServiceMallar />} />
+      <Route path="/Huvudmaskiner" element={<Huvudmaskiner />} />
+      <Route path="/Transfers" element={<LoanRequests />} />
+      <Route path="/Arbetsklader/Forfragan" element={<ArbetskladerBegaranAttGodkanna />} />
+      <Route path="/Administration/Kategorier" element={<CategoryManagement />} />
+      <Route path="/Administration/Papperskorg" element={<Papperskorg />} />
+      <Route path="/Lokalvard/ImportHistorik" element={<ImportHistorik />} />
+      <Route path="/Inventory/ToolImport" element={<ToolImport />} />
+      <Route path="/LokalvardRequestArtikel" element={<LokalvardRequestArtikel />} />
+      <Route path="/NavInstellningar" element={<NavInstellningar />} />
+      <Route path="/AdminLayoutEditor" element={<AdminLayoutEditor />} />
+      <Route path="/Administration/RollBehorigheter" element={<RollBehorigheter />} />
+      <Route path="/OwnerOverview" element={<OwnerOverview />} />
+      <Route path="/Administration/Avskrivningar" element={<DepreciationSettings />} />
+      <Route path="/Arbetsklader/Streckkodhantering" element={<ArbetskläderStreckkodhantering />} />
+      <Route path="/KnowledgeGraph" element={<KnowledgeGraph />} />
+      <Route path="/Lokalvard/Produktstatistik" element={<LokalvardProduktstatistik />} />
+      <Route path="/Lokalvard/Inkopshistorik" element={<LokalvardInkopshistorik />} />
+      <Route path="/Lokalvard/OmatchadeInkop" element={<LokalvardOmatchadeInkop />} />
+      <Route path="/Lokalvard/Fakturering" element={<LokalvardFakturering />} />
+      <Route path="/Materialbanken" element={<Materialbanken />} />
+      <Route path="/Materialbanken/Uttag" element={<MaterialUttagHistorik />} />
+      <Route path="/InventeringsManual" element={<InventeringsManual />} />
+      <Route path="/Administration/Enheter" element={<UnitsAdmin />} />
+      <Route path="/Administration/Etiketter" element={<Etiketter />} />
+      <Route path="/ITUtrustning" element={<ITUtrustning />} />
+      <Route path="/Inventering/Massflytt" element={<MassFlytt />} />
+      <Route path="/Inventory/Historik" element={<MaskinHistorik />} />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </AnimatePresence>
