@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
     }
 
     // Mark as rejected (cancelled)
-    await base44.entities.LoanRequest.update(loan_request_id, {
+    await base44.asServiceRole.entities.LoanRequest.update(loan_request_id, {
       status: 'rejected',
       approver_comment: comment || loan.approver_comment || '',
     });

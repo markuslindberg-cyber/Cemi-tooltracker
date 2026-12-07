@@ -204,6 +204,10 @@ Deno.serve(async (req) => {
     const teamMembers = await base44.asServiceRole.entities.TeamMember.list();
     const activeMembers = teamMembers.filter(m => m.email && m.is_active !== false);
 
+    if (payload.approver_email === user.email) {
+      return Response.json({ error: 'Du kan inte vara godkännare för din egen låneförfrågan' }, { status: 400 });
+    }
+
     const approver = activeMembers.find(m => m.email === payload.approver_email);
     if (!approver) {
       return Response.json({ error: 'Ogiltig godkännare' }, { status: 400 });
@@ -233,7 +237,7 @@ Deno.serve(async (req) => {
     }
     const tool_names = tool_ids.map(id => nameById[id]);
 
-    const loanRequest = await base44.entities.LoanRequest.create({
+    const loanRequest = await base44.asServiceRole.entities.LoanRequest.create({
       tool_ids, tool_names, tool_details,
       requested_by_email: user.email,
       requested_by_name: user.full_name,

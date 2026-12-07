@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Ingen behörighet att ändra detta datum' }, { status: 403 });
     }
 
-    await base44.entities.LoanRequest.update(loan_request_id, {
+    await base44.asServiceRole.entities.LoanRequest.update(loan_request_id, {
       default_return_date: new_return_date,
       requester_comment: comment || loanRequest.requester_comment || ''
     });

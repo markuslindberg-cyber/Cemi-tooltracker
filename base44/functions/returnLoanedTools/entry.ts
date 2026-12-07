@@ -35,7 +35,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Ingen behörighet att returnera dessa verktyg' }, { status: 403 });
     }
 
-    const updated = await base44.entities.LoanRequest.update(loan_request_id, {
+    const updated = await base44.asServiceRole.entities.LoanRequest.update(loan_request_id, {
       status: 'pending_return',
       returned_date: new Date().toISOString()
     });

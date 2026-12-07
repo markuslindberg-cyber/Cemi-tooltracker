@@ -32,7 +32,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Ingen behörighet att förlänga detta lån' }, { status: 403 });
     }
 
-    const extensionRequest = await base44.entities.LoanRequest.create({
+    // Ingen får godkänna sin egen förfrågan
+    if (originalRequest.approver_email === user.email) {
+      return Response.json({ error: 'Du är godkännare för detta lån och kan inte begära förlängning åt dig själv. Be en admin eller ägare att ändra återlämningsdatumet.' }, { status: 400 });
+    }
+
+    const extensionRequest = await base44.asServiceRole.entities.LoanRequest.create({
       tool_ids: originalRequest.tool_ids,
       tool_names: originalRequest.tool_names,
       tool_details: originalRequest.tool_details.map(td => ({ ...td, return_date: new_return_date })),

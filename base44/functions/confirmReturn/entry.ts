@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
 
     const dateStr = new Date().toLocaleDateString('sv-SE');
 
-    const updated = await base44.entities.LoanRequest.update(loan_request_id, {
+    const updated = await base44.asServiceRole.entities.LoanRequest.update(loan_request_id, {
       status: 'returned',
       return_confirmed_by_name: user.full_name,
       return_confirmed_date: new Date().toISOString(),
