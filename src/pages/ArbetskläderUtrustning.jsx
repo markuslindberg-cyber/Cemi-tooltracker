@@ -57,7 +57,7 @@ export default function ArbetskläderUtrustning() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const categories = [...new Set(items.map(i => i.category))].sort();

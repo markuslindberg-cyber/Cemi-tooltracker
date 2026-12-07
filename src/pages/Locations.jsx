@@ -61,7 +61,7 @@ export default function Locations() {
 
   const { data: locations = [], isLoading: loadingLocations } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list('-created_date'),
+    queryFn: () => base44.entities.Location.list('-created_date', 5000),
   });
 
   const navigate = useNavigate();

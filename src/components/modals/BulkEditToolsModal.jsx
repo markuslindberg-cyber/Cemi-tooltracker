@@ -39,7 +39,7 @@ export default function BulkEditToolsModal({ isOpen, onClose, selectedCount, sel
   // Fetch category definitions to get subcategories
   const { data: categoryDefs = [] } = useQuery({
     queryKey: ['categories', 'Tool'],
-    queryFn: () => base44.entities.Category.filter({ entity_type: 'Tool' }),
+    queryFn: () => base44.entities.Category.filter({ entity_type: 'Tool' }, null, 5000),
     enabled: isOpen,
   });
 

@@ -13,7 +13,7 @@ export default function ArbetskladerSection({ unitFilter }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const unitLocationIds = React.useMemo(() => {

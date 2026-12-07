@@ -53,13 +53,13 @@ export default function LocationFormModal({
 
   const { data: allLocations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
     enabled: isOpen,
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
     enabled: isOpen,
   });
 

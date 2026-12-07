@@ -21,7 +21,7 @@ export default function LokalvardKunder() {
 
   const { data: kunder = [], isLoading } = useQuery({
     queryKey: ['kunder'],
-    queryFn: () => base44.entities.Kund.list().catch(() => []),
+    queryFn: () => base44.entities.Kund.list(null, 5000).catch(() => []),
   });
 
   const createMutation = useMutation({

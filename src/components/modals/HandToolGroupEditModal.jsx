@@ -41,7 +41,7 @@ export default function HandToolGroupEditModal({ isOpen, onClose, group, onSucce
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list('name'),
+    queryFn: () => base44.entities.Location.list('name', 5000),
     enabled: isOpen,
   });
 

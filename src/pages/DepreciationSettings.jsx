@@ -24,7 +24,7 @@ export default function DepreciationSettings() {
 
   const { data: settings = [], isLoading } = useQuery({
     queryKey: ['depreciationSettings'],
-    queryFn: () => base44.entities.DepreciationSetting.list(),
+    queryFn: () => base44.entities.DepreciationSetting.list(null, 5000),
   });
 
   // Seed default settings if none exist

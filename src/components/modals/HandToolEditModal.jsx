@@ -33,7 +33,7 @@ export default function HandToolEditModal({ isOpen, onClose, tool, locations, on
 
   const { data: categoryImages = [] } = useQuery({
     queryKey: ['categoryimages'],
-    queryFn: () => base44.entities.CategoryImage.list('category'),
+    queryFn: () => base44.entities.CategoryImage.list('category', 5000),
     enabled: isOpen,
   });
   const categoryImageMap = Object.fromEntries(categoryImages.map(ci => [ci.category, ci.image_url]));

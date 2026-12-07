@@ -26,7 +26,7 @@ export default function LokalvardSection() {
 
   const { data: inkop = [] } = useQuery({
     queryKey: ['ownerInkop'],
-    queryFn: () => base44.entities.LokalvardInköp?.list ? base44.entities.LokalvardInköp.list() : Promise.resolve([]),
+    queryFn: () => base44.entities.LokalvardInköp?.list ? base44.entities.LokalvardInköp.list(null, 100000) : Promise.resolve([]),
   });
 
   const { data: checkout = [] } = useQuery({

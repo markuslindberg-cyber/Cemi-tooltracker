@@ -55,7 +55,7 @@ export default function LocationDetails() {
   const { data: location, isLoading: loadingLocation } = useQuery({
     queryKey: ['location', locationId],
     queryFn: async () => {
-      const all = await base44.entities.Location.list();
+      const all = await base44.entities.Location.list(null, 5000);
       return all.find(l => l.id === locationId) || null;
     },
   });
@@ -70,12 +70,12 @@ export default function LocationDetails() {
 
   const { data: allLocations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
   const updateLocationMutation = useMutation({

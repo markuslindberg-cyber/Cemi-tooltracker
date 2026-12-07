@@ -13,7 +13,7 @@ export function UnitProvider({ children }) {
   // Fetch all units
   const { data: units = [], isLoading: unitsLoading } = useQuery({
     queryKey: ['units'],
-    queryFn: () => base44.entities.Unit.list(),
+    queryFn: () => base44.entities.Unit.list(null, 5000),
   });
 
   // Fetch current user (delad cache med resten av appen)

@@ -55,22 +55,22 @@ export default function Huvudmaskiner() {
 
   const { data: huvudmaskiner = [] } = useQuery({
     queryKey: ['huvudmaskiner'],
-    queryFn: () => base44.entities.Huvudmaskin.list(),
+    queryFn: () => base44.entities.Huvudmaskin.list(null, 5000),
   });
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: tools = [] } = useQuery({
     queryKey: ['tools'],
-    queryFn: () => base44.entities.Tool.list(),
+    queryFn: () => base44.entities.Tool.list(null, 10000),
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
   const navigate = useNavigate();

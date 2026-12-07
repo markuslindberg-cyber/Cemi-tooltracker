@@ -6,7 +6,7 @@ import { Boxes } from 'lucide-react';
 export default function MaterialSection({ unitFilter }) {
   const { data: allMaterials = [], isLoading } = useQuery({
     queryKey: ['materialLagerOwner'],
-    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }),
+    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000),
   });
 
   const materials = unitFilter

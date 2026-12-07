@@ -13,7 +13,7 @@ const SYFTE_COLORS = {
 export default function MaterialWidget() {
   const { data: material = [] } = useQuery({
     queryKey: ['materialWidget'],
-    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }),
+    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000),
     staleTime: 30000,
   });
 

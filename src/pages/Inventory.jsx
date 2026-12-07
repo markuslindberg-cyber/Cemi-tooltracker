@@ -210,7 +210,7 @@ export default function Inventory() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   // Fetch inventory reports to determine which tools have been inventoried
@@ -256,12 +256,12 @@ export default function Inventory() {
 
   const { data: huvudmaskiner = [] } = useQuery({
     queryKey: ['huvudmaskiner'],
-    queryFn: () => base44.entities.Huvudmaskin.list(),
+    queryFn: () => base44.entities.Huvudmaskin.list(null, 5000),
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
   const { data: serviceRecords = [] } = useQuery({
@@ -591,7 +591,7 @@ export default function Inventory() {
           return;
         }
 
-        const existingTools = await base44.entities.Tool.list();
+        const existingTools = await base44.entities.Tool.list(null, 10000);
         setImportPreview({ rows: validTools, existingTools, fileName: file.name });
       } else {
         const errorMsg = result.details || 'Okänt fel';

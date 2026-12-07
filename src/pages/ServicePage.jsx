@@ -329,11 +329,11 @@ function ToolServiceHistory({ tool, onBack }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
   const { data: records = [], isLoading } = useQuery({
@@ -343,7 +343,7 @@ function ToolServiceHistory({ tool, onBack }) {
 
   const { data: templates = [] } = useQuery({
     queryKey: ['serviceTemplates'],
-    queryFn: () => base44.entities.ServiceTemplate.list('name'),
+    queryFn: () => base44.entities.ServiceTemplate.list('name', 5000),
   });
 
   const { data: suppliers = [] } = useQuery({

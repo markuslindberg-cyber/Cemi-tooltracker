@@ -14,7 +14,7 @@ export default function MaskinerSection({ unitFilter }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: serviceRecords = [] } = useQuery({
@@ -24,7 +24,7 @@ export default function MaskinerSection({ unitFilter }) {
 
   const { data: depSettings = [] } = useQuery({
     queryKey: ['depreciationSettings'],
-    queryFn: () => base44.entities.DepreciationSetting.list(),
+    queryFn: () => base44.entities.DepreciationSetting.list(null, 5000),
   });
 
   const unitLocationIds = React.useMemo(() => {

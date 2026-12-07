@@ -39,25 +39,25 @@ export default function LoanRequestModal({ isOpen, onClose }) {
 
   const { data: tools } = useQuery({
     queryKey: ['tools'],
-    queryFn: () => base44.entities.Tool.list(),
+    queryFn: () => base44.entities.Tool.list(null, 10000),
     initialData: []
   });
 
   const { data: handTools } = useQuery({
     queryKey: ['handTools'],
-    queryFn: () => base44.entities.HandTool.list(),
+    queryFn: () => base44.entities.HandTool.list(null, 10000),
     initialData: []
   });
 
   const { data: teamMembers } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
     initialData: []
   });
 
   const { data: locations } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
     initialData: []
   });
 

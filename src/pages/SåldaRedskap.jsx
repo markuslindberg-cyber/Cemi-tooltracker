@@ -35,17 +35,17 @@ export default function SåldaRedskap() {
 
   const { data: tools = [], isLoading } = useQuery({
     queryKey: ['inactive-tools'],
-    queryFn: () => base44.entities.Tool.list(),
+    queryFn: () => base44.entities.Tool.list(null, 10000),
   });
 
   const { data: allLocations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
   const handleSaveTool = async (toolData) => {

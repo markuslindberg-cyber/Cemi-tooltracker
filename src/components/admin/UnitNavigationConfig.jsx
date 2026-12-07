@@ -15,7 +15,7 @@ const CONFIG_KEY = UNIT_NAV_CONFIG_KEY;
 export default function UnitNavigationConfig() {
   const { data: units = [], isLoading: unitsLoading } = useQuery({
     queryKey: ['units'],
-    queryFn: () => base44.entities.Unit.list(),
+    queryFn: () => base44.entities.Unit.list(null, 5000),
   });
 
   const { data: savedConfig, isLoading: configLoading } = useGlobalConfig(CONFIG_KEY);

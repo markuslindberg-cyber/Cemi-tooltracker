@@ -173,7 +173,7 @@ export default function Transfers() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const updateTransferMutation = useMutation({

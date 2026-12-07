@@ -88,7 +88,7 @@ export default function ToolFormModal({
 
   const { data: huvudmaskiner = [] } = useQuery({
     queryKey: ['huvudmaskiner'],
-    queryFn: () => base44.entities.Huvudmaskin.list(),
+    queryFn: () => base44.entities.Huvudmaskin.list(null, 5000),
     enabled: isOpen,
   });
 

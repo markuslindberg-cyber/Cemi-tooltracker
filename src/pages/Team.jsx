@@ -74,17 +74,17 @@ export default function Team() {
 
   const { data: teamMembers = [], isLoading: loadingMembers } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list('-created_date'),
+    queryFn: () => base44.entities.TeamMember.list('-created_date', 5000),
   });
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: tools = [] } = useQuery({
     queryKey: ['tools'],
-    queryFn: () => base44.entities.Tool.list(),
+    queryFn: () => base44.entities.Tool.list(null, 10000),
   });
 
   const { data: appUsers = [] } = useQuery({

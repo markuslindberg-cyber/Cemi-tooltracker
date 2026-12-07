@@ -84,7 +84,7 @@ function SetupStep({ onStart, pausedSessions, onResume, isLoadingSessions }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list('name'),
+    queryFn: () => base44.entities.Location.list('name', 5000),
   });
 
   const canStart = mode === 'open' || (mode === 'location' && locationId);
@@ -435,7 +435,7 @@ function ActiveInventory({ sessionConfig, onEnd, onPause, sessionId }) {
   const { data: handTools = [] } = useQuery({ queryKey: ['handtools'], queryFn: () => base44.entities.HandTool.list('-updated_date', 500), ...stableQueryOpts });
   const { data: arbetskläderData = [] } = useQuery({ queryKey: ['arbetskläder'], queryFn: () => base44.entities.ArbetskläderUtrustning.list('-updated_date', 500), ...stableQueryOpts });
   const { data: lokalvardsData = [] } = useQuery({ queryKey: ['lokalvards'], queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 500), ...stableQueryOpts });
-  const { data: materialData = [] } = useQuery({ queryKey: ['materialLager'], queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }), ...stableQueryOpts });
+  const { data: materialData = [] } = useQuery({ queryKey: ['materialLager'], queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000), ...stableQueryOpts });
   const { data: inkopData = [] } = useQuery({ queryKey: ['lokalvardInkop'], queryFn: () => base44.entities.LokalvardInköp.list('-datum', 5000), ...stableQueryOpts });
   const { data: uttagData = [] } = useQuery({ queryKey: ['uttagAll'], queryFn: () => base44.entities.Uttag.list('-datum', 5000), ...stableQueryOpts });
   const { data: checkoutData = [] } = useQuery({ queryKey: ['checkoutAll'], queryFn: () => base44.entities.LokalvardCheckout.list('-checked_out_date', 5000), ...stableQueryOpts });
@@ -951,7 +951,7 @@ export default function InventoryCheck() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list('name'),
+    queryFn: () => base44.entities.Location.list('name', 5000),
   });
 
   // Auto-resume: when data is loaded, check if exactly 1 paused session belongs to current user

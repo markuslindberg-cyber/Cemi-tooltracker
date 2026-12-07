@@ -28,7 +28,7 @@ export default function OwnerTotalSummary({ unitFilter, units = [] }) {
 
   const { data: depSettings = [] } = useQuery({
     queryKey: ['depreciationSettings'],
-    queryFn: () => base44.entities.DepreciationSetting.list(),
+    queryFn: () => base44.entities.DepreciationSetting.list(null, 5000),
   });
 
   const { data: uttag = [] } = useQuery({
@@ -38,7 +38,7 @@ export default function OwnerTotalSummary({ unitFilter, units = [] }) {
 
   const { data: inkop = [] } = useQuery({
     queryKey: ['ownerInkop'],
-    queryFn: () => base44.entities.LokalvardInköp?.list ? base44.entities.LokalvardInköp.list() : Promise.resolve([]),
+    queryFn: () => base44.entities.LokalvardInköp?.list ? base44.entities.LokalvardInköp.list(null, 100000) : Promise.resolve([]),
   });
 
   const { data: checkout = [] } = useQuery({
@@ -50,12 +50,12 @@ export default function OwnerTotalSummary({ unitFilter, units = [] }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: allMaterials = [] } = useQuery({
     queryKey: ['ownerMaterials'],
-    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }),
+    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000),
   });
 
   const unitLocationIds = React.useMemo(() => {

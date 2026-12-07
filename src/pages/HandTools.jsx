@@ -67,7 +67,7 @@ export default function HandTools() {
 
   const { data: categoryImages = [] } = useQuery({
     queryKey: ['categoryimages'],
-    queryFn: () => base44.entities.CategoryImage.list('category'),
+    queryFn: () => base44.entities.CategoryImage.list('category', 5000),
   });
 
   // Map: category -> image_url
@@ -75,7 +75,7 @@ export default function HandTools() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list('name'),
+    queryFn: () => base44.entities.Location.list('name', 5000),
   });
 
   // Build a set of location IDs belonging to active unit for filtering

@@ -22,19 +22,19 @@ export default function UnitsAdmin() {
 
   const { data: units = [], isLoading: unitsLoading } = useQuery({
     queryKey: ['units'],
-    queryFn: () => base44.entities.Unit.list(),
+    queryFn: () => base44.entities.Unit.list(null, 5000),
     enabled: isOwner,
   });
 
   const { data: members = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
     enabled: isOwner,
   });
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
     enabled: isOwner,
   });
 

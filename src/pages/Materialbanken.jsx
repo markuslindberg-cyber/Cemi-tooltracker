@@ -29,13 +29,13 @@ export default function Materialbanken() {
 
   const { data: materials = [], isLoading } = useQuery({
     queryKey: ['materialLager'],
-    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }),
+    queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000),
     staleTime: 0,
   });
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const saveMutation = useMutation({

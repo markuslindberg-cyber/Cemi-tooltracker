@@ -180,7 +180,7 @@ export default function ServiceMallar() {
 
   const { data: templates = [], isLoading } = useQuery({
     queryKey: ['serviceTemplates'],
-    queryFn: () => base44.entities.ServiceTemplate.list('name'),
+    queryFn: () => base44.entities.ServiceTemplate.list('name', 5000),
   });
 
   const openNew = () => { setEditing(null); setDialogOpen(true); };

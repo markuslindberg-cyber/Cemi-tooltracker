@@ -29,13 +29,13 @@ export default function AdminEditLoanDialog({ request, open, onOpenChange }) {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.filter({ is_active: true }),
+    queryFn: () => base44.entities.Location.filter({ is_active: true }, null, 5000),
     enabled: open
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.filter({ is_active: true }),
+    queryFn: () => base44.entities.TeamMember.filter({ is_active: true }, null, 5000),
     enabled: open
   });
 

@@ -112,13 +112,13 @@ export default function Dashboard() {
 
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(),
+    queryFn: () => base44.entities.Location.list(null, 5000),
     refetchInterval: 120000,
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => base44.entities.TeamMember.list(),
+    queryFn: () => base44.entities.TeamMember.list(null, 5000),
     refetchInterval: 120000,
   });
 
@@ -157,7 +157,7 @@ export default function Dashboard() {
 
   const { data: depSettings = [] } = useQuery({
     queryKey: ['depreciationSettings'],
-    queryFn: () => base44.entities.DepreciationSetting.list(),
+    queryFn: () => base44.entities.DepreciationSetting.list(null, 5000),
   });
 
   const HIDDEN_STATUSES = ['såld', 'sålda', 'retired', 'missing'];
