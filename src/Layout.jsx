@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useGlobalConfig } from '@/hooks/useGlobalConfig';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -216,9 +217,9 @@ const NAV_ID_MAP = {
 
 export default function Layout({ children }) {
   const [openMenus, setOpenMenus] = useState({});
-  const [user, setUser] = useState(null);
+  const { data: currentUser, isFetched: userFetched } = useCurrentUser();
+  const user = currentUser || null;
   const [deactivateOpen, setDeactivateOpen] = useState(false);
-  const [bottomTabs, setBottomTabs] = useState(DEFAULT_BOTTOM_TABS);
   const { data: navConfig } = useGlobalConfig('navigation_order');
   const { data: unitNavConfig } = useGlobalConfig('unit_navigation_config');
   const { activeUnitId } = useUnit();
@@ -258,25 +259,23 @@ export default function Layout({ children }) {
     setOpenMenus(prev => ({ ...prev, ...autoOpen }));
   }, [location.pathname]);
 
-  useEffect(() => {
-    base44.auth.me().then(u => {
-      setUser(u);
-      if (u?.bottom_nav_shortcuts?.length > 0) {
-        // User has custom shortcuts — use those
-        setBottomTabs([
-          DASHBOARD_TAB,
-          ...u.bottom_nav_shortcuts.map(s => ({
-            name: s.label,
-            path: s.path,
-            icon: ICON_MAP[s.icon] || Star,
-          }))
-        ]);
-      } else {
-        // No custom shortcuts — use role-specific defaults
-        setBottomTabs(getDefaultTabsForRole(u?.role));
-      }
-    }).catch(() => {});
-  }, []);
+  // Användaren hämtas en gång och delas (useCurrentUser) i stället för vid varje sidbyte
+  const bottomTabs = useMemo(() => {
+    if (!userFetched || !currentUser) return DEFAULT_BOTTOM_TABS;
+    if (currentUser.bottom_nav_shortcuts?.length > 0) {
+      // User has custom shortcuts — use those
+      return [
+        DASHBOARD_TAB,
+        ...currentUser.bottom_nav_shortcuts.map(s => ({
+          name: s.label,
+          path: s.path,
+          icon: ICON_MAP[s.icon] || Star,
+        }))
+      ];
+    }
+    // No custom shortcuts — use role-specific defaults
+    return getDefaultTabsForRole(currentUser.role);
+  }, [currentUser, userFetched]);
 
   const getInitials = (name) => {
     if (!name) return 'U';
