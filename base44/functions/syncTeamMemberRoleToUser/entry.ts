@@ -67,6 +67,13 @@ export default async function(req) {
       return Response.json({ skipped: true, reason: 'User not found (not logged in yet)' });
     }
 
+    // Caller may only change users whose current role they could themselves assign
+    // (an admin must never change an ägare's or another admin's role)
+    const KNOWN_ROLES = ['ägare', 'admin', 'admin_lokalvård', 'lokalvårdare', 'verktygsförvaltare', 'mekaniker'];
+    if (KNOWN_ROLES.includes(targetUser.role) && !allowed.includes(targetUser.role)) {
+      return Response.json({ error: 'Du har inte behörighet att ändra denna användares roll' }, { status: 403 });
+    }
+
     // Only update if role actually differs
     if (targetUser.role === userRole) {
       return Response.json({ skipped: true, reason: 'Role already matches' });
