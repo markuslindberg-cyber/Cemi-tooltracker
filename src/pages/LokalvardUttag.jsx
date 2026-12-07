@@ -10,6 +10,7 @@ import React from 'react';
 import { useScrollRestore } from '@/hooks/useScrollRestore';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import NyttUttagModal from '@/components/lokalvard/NyttUttagModal';
+import { buildNameLookup } from '@/lib/mergeCheckoutAsUttag';
 
 export default function LokalvardUttag() {
   useScrollRestore();
