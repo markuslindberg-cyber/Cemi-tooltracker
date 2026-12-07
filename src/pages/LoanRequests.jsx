@@ -38,8 +38,9 @@ export default function LoanRequests() {
 
   const { data: loanRequests = [] } = useQuery({
     queryKey: ['loanRequests'],
-    queryFn: () => base44.entities.LoanRequest.list(),
-    refetchInterval: 5000
+    queryFn: () => base44.entities.LoanRequest.list('-created_date', 5000),
+    // Uppdateras var 30:e sekund (tidigare var 5:e) samt direkt efter varje åtgärd
+    refetchInterval: 30000
   });
 
   const approveMutation = useMutation({
