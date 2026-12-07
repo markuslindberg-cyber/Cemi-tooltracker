@@ -44,7 +44,8 @@ export default function AdminEditLoanDialog({ request, open, onOpenChange }) {
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   const saveMutation = useMutation({
-    mutationFn: () => base44.entities.LoanRequest.update(request.id, {
+    mutationFn: () => base44.functions.invoke('editLoanRequest', {
+      loan_request_id: request.id,
       default_return_date: returnDate,
       assigned_to_email: assignedToEmail,
       assigned_to_name: assignedToName,
