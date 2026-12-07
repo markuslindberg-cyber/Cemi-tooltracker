@@ -4,6 +4,10 @@ export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
+    // Underhållsfunktion: endast ägare får köra den
+    if (user?.role !== 'ägare') {
+      return Response.json({ error: 'Forbidden: Endast ägare' }, { status: 403 });
+    }
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const allowedRoles = ['admin', 'mekaniker', 'ägare'];

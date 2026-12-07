@@ -4,6 +4,10 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
+    // Underhållsfunktion: endast ägare får köra den
+    if (user?.role !== 'ägare') {
+      return Response.json({ error: 'Forbidden: Endast ägare' }, { status: 403 });
+    }
     if (!user || !['admin', 'ägare', 'admin_lokalvård'].includes(user.role)) {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
