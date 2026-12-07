@@ -13,8 +13,14 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin lokalvård, admin eller ägare krävs' }, { status: 403 });
     }
 
-    // Hämta alla artiklar
-    const allArtiklar = await base44.entities.LokalvardsArtikel.list(null, 10000);
+    // Vid automatisk körning (ny artikel skapad) skickas den nya artikeln med.
+    // Då kontrolleras bara den artikelns streckkod i stället för alla artiklar.
+    const body = await req.json().catch(() => ({}));
+    const createdStreckkod = body?.data?.streckkod;
+
+    const allArtiklar = createdStreckkod
+      ? await base44.entities.LokalvardsArtikel.filter({ streckkod: createdStreckkod }, null, 1000)
+      : await base44.entities.LokalvardsArtikel.list(null, 10000);
     
     // Gruppera efter streckkod
     const grouped = {};
