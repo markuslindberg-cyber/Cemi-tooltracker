@@ -8,7 +8,8 @@ export default function PageNotFound({}) {
     const pageName = location.pathname.substring(1);
 
     const { data: authData, isFetched } = useQuery({
-        queryKey: ['user'],
+        // Egen nyckel – datan har en annan form än den delade ['user']-cachen
+        queryKey: ['user', 'pageNotFound'],
         queryFn: async () => {
             try {
                 const user = await base44.auth.me();
