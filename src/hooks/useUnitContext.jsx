@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 
@@ -8,7 +9,6 @@ const STORAGE_KEY = 'tooltrack_active_unit_id';
 
 export function UnitProvider({ children }) {
   const [activeUnitId, setActiveUnitId] = useState(null);
-  const [user, setUser] = useState(null);
 
   // Fetch all units
   const { data: units = [], isLoading: unitsLoading } = useQuery({
@@ -16,10 +16,9 @@ export function UnitProvider({ children }) {
     queryFn: () => base44.entities.Unit.list(),
   });
 
-  // Fetch current user
-  useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => {});
-  }, []);
+  // Fetch current user (delad cache med resten av appen)
+  const { data: currentUser } = useCurrentUser();
+  const user = currentUser || null;
 
   // Fetch user's TeamMember profile to get default unit
   const { data: teamMembers = [] } = useQuery({
