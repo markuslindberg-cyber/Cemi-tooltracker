@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useUnit } from '@/hooks/useUnitContext';
 import InviteUserDialog from '@/components/modals/InviteUserDialog';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const roleConfig = {
   admin: { label: 'Admin', color: 'bg-red-100 text-red-700' },
@@ -70,6 +71,9 @@ export default function Team() {
   const [inactivating, setInactivating] = useState(false);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const { toast } = useToast();
+  const { data: currentUser } = useCurrentUser();
+  // Endast en ägare får redigera, inaktivera eller ta bort en ägare
+  const canManageMember = (member) => member?.role !== 'ägare' || currentUser?.role === 'ägare';
   // Enhetsväljaren är inaktiverad på Personal-sidan — enheten styrs via redigeringsmodalen
 
   const { data: teamMembers = [], isLoading: loadingMembers } = useQuery({
@@ -125,6 +129,7 @@ export default function Team() {
       const { send_invitation, send_new_invitation, ...data } = memberData;
       let result;
       if (editMember?.id) {
+        if (!canManageMember(editMember)) throw new Error('Endast en ägare kan ändra en ägare');
         result = await base44.entities.TeamMember.update(editMember.id, data);
       } else {
         result = await base44.entities.TeamMember.create(data);
@@ -363,7 +368,7 @@ export default function Team() {
                       </Avatar>
                       <div className="flex items-center gap-2">
                         {!member.is_active && <Badge variant="secondary" className="bg-gray-100 text-gray-500">Inaktiv</Badge>}
-                        <DropdownMenu>
+                        {canManageMember(member) && <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8"><MoreVertical className="h-4 w-4" /></Button>
                           </DropdownMenuTrigger>
@@ -375,7 +380,7 @@ export default function Team() {
                            <DropdownMenuSeparator />
                            <DropdownMenuItem onClick={() => handleDeleteMember(member)} className="text-red-600"><Trash2 className="w-4 h-4 mr-2" />Ta bort permanent</DropdownMenuItem>
                           </DropdownMenuContent>
-                        </DropdownMenu>
+                        </DropdownMenu>}
                       </div>
                     </div>
                     <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-lg">{member.name}</h3>
@@ -448,7 +453,7 @@ export default function Team() {
                         : <span className="flex items-center gap-1 text-gray-400"><LogIn className="w-4 h-4" />Ej registrerad</span>
                       }
                     </div>
-                    <DropdownMenu>
+                    {canManageMember(member) && <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="h-8 w-8"><MoreVertical className="h-4 w-4" /></Button>
                       </DropdownMenuTrigger>
@@ -460,7 +465,7 @@ export default function Team() {
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={() => handleDeleteMember(member)} className="text-red-600"><Trash2 className="w-4 h-4 mr-2" />Ta bort permanent</DropdownMenuItem>
                       </DropdownMenuContent>
-                    </DropdownMenu>
+                    </DropdownMenu>}
                   </div>
                 );
               })}
