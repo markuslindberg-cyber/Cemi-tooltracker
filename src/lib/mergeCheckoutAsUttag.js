@@ -6,9 +6,26 @@
  * the logic so that Lager, Produktstatistik, ArtikelDetaljer and the
  * lagervärde-utility can all include checkout-based withdrawals.
  */
+/**
+ * Bygger ett uppslag benämning (gemener) → artikel med samma resultat som
+ * Object.values(artikelMap).find(...) (första träffen vinner), men en gång
+ * i stället för en gång per rad.
+ */
+export function buildNameLookup(artikelMap) {
+  const byName = new Map();
+  Object.values(artikelMap).forEach(a => {
+    if (!a || !a.benamning) return;
+    const key = a.benamning.toLowerCase();
+    if (!byName.has(key)) byName.set(key, a);
+  });
+  return byName;
+}
+
 export function mergeCheckoutAsUttag(uttagArray, checkoutArray, artikelMap) {
   const safeUttag = Array.isArray(uttagArray) ? uttagArray : [];
   if (!checkoutArray || checkoutArray.length === 0) return safeUttag;
+
+  const byName = buildNameLookup(artikelMap);
 
   const checkoutAsUttag = checkoutArray.map(co => {
     const dateStr = co.checked_out_date || new Date().toISOString();
@@ -17,10 +34,7 @@ export function mergeCheckoutAsUttag(uttagArray, checkoutArray, artikelMap) {
       let foundArtikel = artikelMap[item.item_id];
       if (!foundArtikel && item.barcode) foundArtikel = artikelMap[item.barcode];
       if (!foundArtikel && item.name) {
-        const lowerName = item.name.toLowerCase();
-        foundArtikel = Object.values(artikelMap).find(
-          a => a && a.benamning && a.benamning.toLowerCase() === lowerName
-        );
+        foundArtikel = byName.get(item.name.toLowerCase());
       }
 
       const pris = foundArtikel?.pris || item.price || 0;
