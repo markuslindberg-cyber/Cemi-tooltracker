@@ -16,6 +16,11 @@ Deno.serve(async (req) => {
   const target = members[0];
   if (!target) return Response.json({ error: 'Teammedlem hittades inte' }, { status: 404 });
 
+  // En admin får aldrig inaktivera en ägare
+  if (target.role === 'ägare' && user.role !== 'ägare') {
+    return Response.json({ error: 'Endast en ägare kan inaktivera en ägare' }, { status: 403 });
+  }
+
   const isHighPrivilege = HIGH_PRIVILEGE_ROLES.includes(target.role);
 
   if (isHighPrivilege && !replacementMemberId) {
