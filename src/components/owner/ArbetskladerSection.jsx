@@ -8,7 +8,7 @@ import { Shirt, ArrowRight, Clock } from 'lucide-react';
 export default function ArbetskladerSection({ unitFilter }) {
   const { data: allItems = [] } = useQuery({
     queryKey: ['ownerArbetsklader'],
-    queryFn: () => base44.entities.ArbetskläderUtrustning.list('-updated_date', 10000).then(r => r.filter(i => !i.is_deleted)),
+    queryFn: () => base44.entities.ArbetskläderUtrustning.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: locations = [] } = useQuery({

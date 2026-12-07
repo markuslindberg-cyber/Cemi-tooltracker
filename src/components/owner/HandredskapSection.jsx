@@ -8,7 +8,7 @@ import { Shovel, ArrowRight } from 'lucide-react';
 export default function HandredskapSection({ unitFilter }) {
   const { data: allTools = [] } = useQuery({
     queryKey: ['ownerHandTools'],
-    queryFn: () => base44.entities.HandTool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.HandTool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: locations = [] } = useQuery({

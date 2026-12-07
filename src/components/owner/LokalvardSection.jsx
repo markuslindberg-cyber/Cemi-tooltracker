@@ -11,7 +11,7 @@ import { mergeCheckoutAsUttag, buildArtikelMap } from '@/lib/mergeCheckoutAsUtta
 export default function LokalvardSection() {
   const { data: articles = [] } = useQuery({
     queryKey: ['ownerLokalvardArticles'],
-    queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000).then(r => r.filter(a => !a.is_deleted)),
+    queryFn: () => base44.entities.LokalvardsArtikel.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: requests = [] } = useQuery({

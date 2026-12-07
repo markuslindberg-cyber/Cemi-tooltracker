@@ -100,7 +100,7 @@ export default function Dashboard() {
 
   const { data: tools = [], isLoading } = useQuery({
     queryKey: ['dashboardTools'],
-    queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.Tool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
     staleTime: 0,
     refetchInterval: 60000,
   });

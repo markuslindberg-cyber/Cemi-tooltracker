@@ -49,7 +49,7 @@ function RecentlyServicedSection({ onSelectTool }) {
 
   const { data: tools = [] } = useQuery({
     queryKey: ['tools', 'active-service'],
-    queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.Tool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const toolMap = React.useMemo(() => {
@@ -508,7 +508,7 @@ export default function ServicePage() {
 
   const { data: tools = [] } = useQuery({
     queryKey: ['tools', 'active-service'],
-    queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.Tool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   useEffect(() => {

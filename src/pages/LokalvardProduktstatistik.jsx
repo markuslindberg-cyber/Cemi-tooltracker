@@ -15,8 +15,8 @@ export default function LokalvardProduktstatistik() {
   const [sortDir, setSortDir] = useState('asc');
 
   const { data: artiklar = [], isLoading: loadingArtiklar } = useQuery({
-    queryKey: ['lokalvardsArtiklar'],
-    queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000).then(r => r.filter(a => !a.is_deleted)),
+    queryKey: ['lokalvardsArtiklar', 'active'],
+    queryFn: () => base44.entities.LokalvardsArtikel.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
     staleTime: 60000,
   });
 

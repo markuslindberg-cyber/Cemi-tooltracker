@@ -18,8 +18,8 @@ export default function LokalvardLager() {
    const queryClient = useQueryClient();
 
    const { data: artiklar = [], isLoading: artiklarLoading } = useQuery({
-     queryKey: ['lokalvardsArtiklar'],
-     queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000).then(r => r.filter(a => !a.is_deleted)).catch(() => []),
+     queryKey: ['lokalvardsArtiklar', 'active'],
+     queryFn: () => base44.entities.LokalvardsArtikel.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000).catch(() => []),
      staleTime: 60000,
    });
 

@@ -8,22 +8,22 @@ import { calculateLokalvardLagerValue } from '@/lib/lokalvardLagerUtils';
 export default function OwnerTotalSummary({ unitFilter, units = [] }) {
   const { data: allTools = [] } = useQuery({
     queryKey: ['ownerTools'],
-    queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.Tool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: allHandTools = [] } = useQuery({
     queryKey: ['ownerHandTools'],
-    queryFn: () => base44.entities.HandTool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.HandTool.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: allWorkwear = [] } = useQuery({
     queryKey: ['ownerWorkwear'],
-    queryFn: () => base44.entities.ArbetskläderUtrustning.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
+    queryFn: () => base44.entities.ArbetskläderUtrustning.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: articles = [] } = useQuery({
     queryKey: ['ownerLokalvardArticles'],
-    queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000).then(r => r.filter(a => !a.is_deleted)),
+    queryFn: () => base44.entities.LokalvardsArtikel.filter({ is_deleted: { $ne: true } }, '-updated_date', 10000),
   });
 
   const { data: depSettings = [] } = useQuery({
