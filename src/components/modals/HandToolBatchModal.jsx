@@ -42,13 +42,13 @@ export default function HandToolBatchModal({ isOpen, onClose, onSuccess, units =
   const categoryImageMap = Object.fromEntries(categoryImages.map(ci => [ci.category, ci.image_url]));
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'byName'],
     queryFn: () => base44.entities.Location.list('name', 5000),
     enabled: isOpen,
   });
 
   const { data: allHandTools = [] } = useQuery({
-    queryKey: ['handtools'],
+    queryKey: ['handtools', 'recent200'],
     queryFn: () => base44.entities.HandTool.list('-updated_date', 200),
     enabled: isOpen,
   });

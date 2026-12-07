@@ -74,7 +74,7 @@ export default function HandTools() {
   const categoryImageMap = Object.fromEntries(categoryImages.map(ci => [ci.category, ci]));
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'byName'],
     queryFn: () => base44.entities.Location.list('name', 5000),
   });
 

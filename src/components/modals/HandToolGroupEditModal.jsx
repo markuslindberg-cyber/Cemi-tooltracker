@@ -34,13 +34,13 @@ export default function HandToolGroupEditModal({ isOpen, onClose, group, onSucce
   const [showCustomSubcategory, setShowCustomSubcategory] = useState(false);
 
   const { data: allHandTools = [] } = useQuery({
-    queryKey: ['handtools'],
+    queryKey: ['handtools', 'recent200'],
     queryFn: () => base44.entities.HandTool.list('-updated_date', 200),
     enabled: isOpen,
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'byName'],
     queryFn: () => base44.entities.Location.list('name', 5000),
     enabled: isOpen,
   });

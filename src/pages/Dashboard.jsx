@@ -111,13 +111,13 @@ export default function Dashboard() {
   );
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
     refetchInterval: 120000,
   });
 
   const { data: teamMembers = [] } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 5000),
     refetchInterval: 120000,
   });

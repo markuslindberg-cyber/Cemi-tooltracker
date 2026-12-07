@@ -83,7 +83,7 @@ function SetupStep({ onStart, pausedSessions, onResume, isLoadingSessions }) {
   };
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'byName'],
     queryFn: () => base44.entities.Location.list('name', 5000),
   });
 
@@ -431,10 +431,10 @@ function ActiveInventory({ sessionConfig, onEnd, onPause, sessionId }) {
 
   // Disable background refetching during active inventory to prevent re-renders / crashes
   const stableQueryOpts = { refetchOnWindowFocus: false, refetchOnReconnect: false, staleTime: Infinity };
-  const { data: tools = [] } = useQuery({ queryKey: ['tools'], queryFn: () => base44.entities.Tool.list('-updated_date', 500), ...stableQueryOpts });
-  const { data: handTools = [] } = useQuery({ queryKey: ['handtools'], queryFn: () => base44.entities.HandTool.list('-updated_date', 500), ...stableQueryOpts });
-  const { data: arbetskläderData = [] } = useQuery({ queryKey: ['arbetskläder'], queryFn: () => base44.entities.ArbetskläderUtrustning.list('-updated_date', 500), ...stableQueryOpts });
-  const { data: lokalvardsData = [] } = useQuery({ queryKey: ['lokalvards'], queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 500), ...stableQueryOpts });
+  const { data: tools = [] } = useQuery({ queryKey: ['tools', 'inventoryCheck'], queryFn: () => base44.entities.Tool.list('-updated_date', 10000), ...stableQueryOpts });
+  const { data: handTools = [] } = useQuery({ queryKey: ['handtools', 'inventoryCheck'], queryFn: () => base44.entities.HandTool.list('-updated_date', 10000), ...stableQueryOpts });
+  const { data: arbetskläderData = [] } = useQuery({ queryKey: ['arbetskläder', 'inventoryCheck'], queryFn: () => base44.entities.ArbetskläderUtrustning.list('-updated_date', 10000), ...stableQueryOpts });
+  const { data: lokalvardsData = [] } = useQuery({ queryKey: ['lokalvards', 'inventoryCheck'], queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000), ...stableQueryOpts });
   const { data: materialData = [] } = useQuery({ queryKey: ['materialLager'], queryFn: () => base44.entities.MaterialLager.filter({ is_deleted: false }, null, 5000), ...stableQueryOpts });
   const { data: inkopData = [] } = useQuery({ queryKey: ['lokalvardInkop'], queryFn: () => base44.entities.LokalvardInköp.list('-datum', 5000), ...stableQueryOpts });
   const { data: uttagData = [] } = useQuery({ queryKey: ['uttagAll'], queryFn: () => base44.entities.Uttag.list('-datum', 5000), ...stableQueryOpts });
@@ -950,7 +950,7 @@ export default function InventoryCheck() {
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'byName'],
     queryFn: () => base44.entities.Location.list('name', 5000),
   });
 

@@ -38,7 +38,7 @@ export default function LoanRequestModal({ isOpen, onClose }) {
   const [selectedApprover, setSelectedApprover] = useState(null);
 
   const { data: tools } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'all'],
     queryFn: () => base44.entities.Tool.list(null, 10000),
     initialData: []
   });
@@ -50,13 +50,13 @@ export default function LoanRequestModal({ isOpen, onClose }) {
   });
 
   const { data: teamMembers } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 5000),
     initialData: []
   });
 
   const { data: locations } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
     initialData: []
   });

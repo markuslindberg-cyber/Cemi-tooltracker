@@ -13,7 +13,7 @@ export default function MaskinerSection({ unitFilter }) {
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
   });
 

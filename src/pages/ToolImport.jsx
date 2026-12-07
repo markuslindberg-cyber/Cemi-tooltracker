@@ -54,13 +54,13 @@ export default function ToolImport() {
   }, [previewRows, importLogs, results, previewFileName]);
 
   const { data: tools = [] } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'all'],
     queryFn: () => base44.entities.Tool.list(null, 10000).catch(() => []),
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
-    queryFn: () => base44.entities.Location.list(null, 1000).catch(() => []),
+    queryKey: ['locations', 'all'],
+    queryFn: () => base44.entities.Location.list(null, 5000).catch(() => []),
   });
 
   const availableCategories = React.useMemo(() => {

@@ -39,12 +39,12 @@ export default function SåldaRedskap() {
   });
 
   const { data: allLocations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: teamMembers = [] } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 

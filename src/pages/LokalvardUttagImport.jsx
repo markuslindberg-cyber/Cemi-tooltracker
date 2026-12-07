@@ -27,7 +27,7 @@ export default function LokalvardUttagImport() {
   });
 
   const { data: personal = [] } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 10000).catch(() => []),
   });
 

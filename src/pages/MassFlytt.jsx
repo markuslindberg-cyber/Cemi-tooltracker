@@ -19,7 +19,7 @@ export default function MassFlytt() {
   const { toast } = useToast();
   const { data: tools = [] } = useQuery({ queryKey: ['massflytt-tools'], queryFn: () => base44.entities.Tool.list('-created_date', 5000) });
   const { data: handTools = [] } = useQuery({ queryKey: ['massflytt-handtools'], queryFn: () => base44.entities.HandTool.list('-created_date', 5000) });
-  const { data: locations = [] } = useQuery({ queryKey: ['locations'], queryFn: () => base44.entities.Location.list(null, 5000) });
+  const { data: locations = [] } = useQuery({ queryKey: ['locations', 'all'], queryFn: () => base44.entities.Location.list(null, 5000) });
   const { session, setSession, loading, confirm, confirming } = useMassMoveSession();
 
   const [view, setView] = useState('scan');

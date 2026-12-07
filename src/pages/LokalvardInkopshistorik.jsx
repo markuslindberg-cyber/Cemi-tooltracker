@@ -25,7 +25,7 @@ export default function LokalvardInkopshistorik() {
   });
 
   const { data: artiklar = [], isLoading: artiklarLoading } = useQuery({
-    queryKey: ['lokalvardsArtiklar'],
+    queryKey: ['lokalvardsArtiklar', 'byUpdated'],
     queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000),
     staleTime: 60000,
   });

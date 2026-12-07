@@ -337,7 +337,7 @@ export default function DubblettInkopTab({ resolvedInköp, onRefresh, onDismissC
   const [dismissedKeys, setDismissedKeys] = useState(() => loadDismissed());
 
   const { data: allArtiklar = [] } = useQuery({
-    queryKey: ['lokalvardsArtiklar'],
+    queryKey: ['lokalvardsArtiklar', 'byUpdated'],
     queryFn: () => base44.entities.LokalvardsArtikel.list('-updated_date', 10000).catch(() => []),
     staleTime: 60000,
   });

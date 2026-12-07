@@ -81,7 +81,7 @@ export default function ToolFormModal({
   const [activeTab, setActiveTab] = useState('details');
 
   const { data: allTools = [] } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'recent500'],
     queryFn: () => base44.entities.Tool.list('-updated_date', 500),
     enabled: isOpen,
   });

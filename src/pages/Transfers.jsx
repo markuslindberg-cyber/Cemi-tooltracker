@@ -157,7 +157,7 @@ export default function Transfers() {
   });
 
   const { data: loanRequests = [], isLoading: isLoadingLoans } = useQuery({
-    queryKey: ['loanRequests'],
+    queryKey: ['loanRequests', 'transfers'],
     queryFn: () => base44.entities.LoanRequest.list('-created_date', 200),
   });
 
@@ -172,7 +172,7 @@ export default function Transfers() {
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
   });
 

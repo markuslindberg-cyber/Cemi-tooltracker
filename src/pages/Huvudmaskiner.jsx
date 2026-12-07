@@ -59,17 +59,17 @@ export default function Huvudmaskiner() {
   });
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
   });
 
   const { data: tools = [] } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'all'],
     queryFn: () => base44.entities.Tool.list(null, 10000),
   });
 
   const { data: teamMembers = [] } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 

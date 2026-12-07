@@ -48,7 +48,7 @@ function RecentlyServicedSection({ onSelectTool }) {
   });
 
   const { data: tools = [] } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'active-service'],
     queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
   });
 
@@ -328,11 +328,11 @@ function ToolServiceHistory({ tool, onBack }) {
   const [showToolInfo, setShowToolInfo] = useState(false);
 
   const { data: locations = [] } = useQuery({
-    queryKey: ['locations'],
+    queryKey: ['locations', 'all'],
     queryFn: () => base44.entities.Location.list(null, 5000),
   });
   const { data: teamMembers = [] } = useQuery({
-    queryKey: ['teamMembers'],
+    queryKey: ['teamMembers', 'all'],
     queryFn: () => base44.entities.TeamMember.list(null, 5000),
   });
 
@@ -507,7 +507,7 @@ export default function ServicePage() {
   const inputRef = useRef(null);
 
   const { data: tools = [] } = useQuery({
-    queryKey: ['tools'],
+    queryKey: ['tools', 'active-service'],
     queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
   });
 
