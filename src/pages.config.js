@@ -1,10 +1,13 @@
-import Dashboard from './pages/Dashboard';
-import Inventory from './pages/Inventory';
-import InventoryCheck from './pages/InventoryCheck';
-import Locations from './pages/Locations';
-import Team from './pages/Team';
-import Transfers from './pages/Transfers';
+import { lazy } from 'react';
 import __Layout from './Layout.jsx';
+
+// Sidorna laddas först när de öppnas (snabbare start av appen)
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Inventory = lazy(() => import('./pages/Inventory'));
+const InventoryCheck = lazy(() => import('./pages/InventoryCheck'));
+const Locations = lazy(() => import('./pages/Locations'));
+const Team = lazy(() => import('./pages/Team'));
+const Transfers = lazy(() => import('./pages/Transfers'));
 
 
 export const PAGES = {
