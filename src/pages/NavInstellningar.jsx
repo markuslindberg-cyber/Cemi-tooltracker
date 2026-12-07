@@ -58,6 +58,7 @@ export default function NavInstellningar() {
   const [selected, setSelected] = useState([]);
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     base44.auth.me().then(u => {
@@ -85,6 +86,8 @@ export default function NavInstellningar() {
   const save = async () => {
     setSaving(true);
     await base44.auth.updateMe({ bottom_nav_shortcuts: selected });
+    // Uppdatera den delade användaren så att bottenmenyn visar nya genvägar direkt
+    queryClient.invalidateQueries({ queryKey: CURRENT_USER_KEY });
     setSaving(false);
     toast({ 
       title: 'Sparat!', 
