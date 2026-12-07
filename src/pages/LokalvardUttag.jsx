@@ -76,14 +76,7 @@ export default function LokalvardUttag() {
   }, [artiklar]);
 
   // Snabbuppslag på benämning (första träffen vinner) – ersätter linjär sökning per rad
-  const artikelByName = useMemo(() => {
-    const map = {};
-    artiklar.forEach(a => {
-      const key = a.benamning?.toLowerCase();
-      if (key && !map[key]) map[key] = a;
-    });
-    return map;
-  }, [artiklar]);
+  const artikelByName = useMemo(() => buildNameLookup(artikelMap), [artikelMap]);
 
   const uttag = useMemo(() => {
     const processedUttag = (uttagData.uttag || []).map(u => ({
@@ -113,7 +106,7 @@ export default function LokalvardUttag() {
         if (!foundArtikel && item.barcode) foundArtikel = artikelMap[item.barcode];
         if (!foundArtikel && item.name) {
           // Try searching by benamning (name)
-          foundArtikel = artikelByName[item.name.toLowerCase()];
+          foundArtikel = artikelByName.get(item.name.toLowerCase());
         }
         
         const pris = foundArtikel?.pris || item.price || 0;
