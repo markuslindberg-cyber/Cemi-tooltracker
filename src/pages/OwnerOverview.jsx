@@ -14,15 +14,13 @@ import ArbetskladerSection from '@/components/owner/ArbetskladerSection';
 import LokalvardSection from '@/components/owner/LokalvardSection';
 import MaterialSection from '@/components/owner/MaterialSection';
 import OwnerTotalSummary from '@/components/owner/OwnerTotalSummary';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function OwnerOverview() {
   const [exporting, setExporting] = React.useState(false);
   const { units } = useUnit();
   const [activeTab, setActiveTab] = useState('all'); // 'all' = Företag, or unit id
-  const { data: user, isLoading } = useQuery({
-    queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
-  });
+  const { data: user, isLoading } = useCurrentUser();
 
   const handleExport = async () => {
     setExporting(true);

@@ -33,6 +33,7 @@ import { format } from 'date-fns';
 import { calculateDepreciatedValue } from '@/lib/depreciationUtils';
 import { useUnit } from '@/hooks/useUnitContext';
 import { Badge as UnitBadge } from '@/components/ui/badge';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const SIDEBAR_CAPABLE = ['loan_summary', 'pending_chart', 'inventory_value', 'loans_by_location', 'recent_transfers', 'material_summary'];
 const LOKALVARD_ONLY_ROLES = ['lokalvårdare', 'admin_lokalvård'];
@@ -127,10 +128,7 @@ export default function Dashboard() {
     refetchInterval: 60000,
   });
 
-  const { data: user } = useQuery({
-    queryKey: ['user'],
-    queryFn: () => base44.auth.me(),
-  });
+  const { data: user } = useCurrentUser();
 
   // Endast väntande/aktiva lån hämtas – nekade räknas på servern
   const { data: loanRequests = [] } = useQuery({

@@ -54,6 +54,7 @@ import {
 } from 'lucide-react';
 import AdminEditLoanDialog from '@/components/modals/AdminEditLoanDialog';
 import { format, differenceInDays } from 'date-fns';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function Transfers() {
   const queryClient = useQueryClient();
@@ -148,10 +149,7 @@ export default function Transfers() {
     });
   };
 
-  const { data: currentUser } = useQuery({
-    queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
-  });
+  const { data: currentUser } = useCurrentUser();
 
   const { data: transfers = [], isLoading } = useQuery({
     queryKey: ['transfers'],

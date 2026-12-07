@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useBarcodeCamera } from '@/hooks/useBarcodeCamera';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function LoanRequestModal({ isOpen, onClose }) {
   const navigate = useNavigate();
@@ -60,10 +61,7 @@ export default function LoanRequestModal({ isOpen, onClose }) {
     initialData: []
   });
 
-  const { data: user } = useQuery({
-    queryKey: ['user'],
-    queryFn: () => base44.auth.me()
-  });
+  const { data: user } = useCurrentUser();
 
   const availableItems = itemType === 'tools' ? tools : handTools;
 

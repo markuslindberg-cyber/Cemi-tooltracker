@@ -11,6 +11,7 @@ import { CheckCircle, XCircle, Clock, RotateCw, AlertCircle, Pencil } from 'luci
 import LoanRequestModal from '@/components/modals/LoanRequestModal';
 import EditLoanDialog from '@/components/modals/EditLoanDialog';
 import AdminEditLoanDialog from '@/components/modals/AdminEditLoanDialog';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function LoanRequests() {
   const queryClient = useQueryClient();
@@ -31,10 +32,7 @@ export default function LoanRequests() {
   const [adminEditOpen, setAdminEditOpen] = useState(false);
   const [adminEditRequest, setAdminEditRequest] = useState(null);
 
-  const { data: user } = useQuery({
-    queryKey: ['user'],
-    queryFn: () => base44.auth.me()
-  });
+  const { data: user } = useCurrentUser();
 
   const { data: loanRequests = [] } = useQuery({
     queryKey: ['loanRequests'],

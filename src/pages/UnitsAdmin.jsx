@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Building2, Plus, Loader2, ShieldAlert, Users, MapPin, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function UnitsAdmin() {
   const queryClient = useQueryClient();
@@ -15,10 +16,7 @@ export default function UnitsAdmin() {
   const [editingUnit, setEditingUnit] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  const { data: me, isLoading: meLoading } = useQuery({
-    queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
-  });
+  const { data: me, isLoading: meLoading } = useCurrentUser();
 
   const isOwner = me?.role === 'ägare';
 

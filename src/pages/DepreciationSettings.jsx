@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TrendingDown, Save, RotateCw } from 'lucide-react';
 import { DEFAULT_SETTINGS } from '@/lib/depreciationUtils';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const LEVEL_COLORS = {
   'Låg': { bg: 'bg-emerald-100 dark:bg-emerald-900/30', text: 'text-emerald-700 dark:text-emerald-400', border: 'border-emerald-200 dark:border-emerald-800' },
@@ -19,10 +20,7 @@ export default function DepreciationSettings() {
   const [editValues, setEditValues] = useState({});
   const [seeding, setSeeding] = useState(false);
 
-  const { data: user, isLoading: userLoading } = useQuery({
-    queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
-  });
+  const { data: user, isLoading: userLoading } = useCurrentUser();
 
   const { data: settings = [], isLoading } = useQuery({
     queryKey: ['depreciationSettings'],

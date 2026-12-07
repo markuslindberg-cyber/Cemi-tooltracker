@@ -6,6 +6,7 @@ import { base44 } from '@/api/base44Client';
 import { Save, GripVertical, ArrowUp, ArrowDown, Eye, EyeOff, LayoutDashboard, Menu, ChevronRight, ChevronDown, PanelLeft, PanelRight, Sun, Moon, Monitor } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 // Dashboard widgets
 const ALL_WIDGETS = [
@@ -271,7 +272,7 @@ function NavGroupList({ items, onChange }) {
 }
 
 export default function AdminLayoutEditor() {
-  const { data: user } = useQuery({ queryKey: ['user'], queryFn: () => base44.auth.me() });
+  const { data: user } = useCurrentUser();
   const { data: dashboardConfig } = useGlobalConfig('dashboard_layout');
   const { data: navConfig } = useGlobalConfig('navigation_order');
   const saveConfig = useSaveGlobalConfig();
