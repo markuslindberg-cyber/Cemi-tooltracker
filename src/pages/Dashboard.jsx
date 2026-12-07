@@ -101,7 +101,7 @@ export default function Dashboard() {
     queryKey: ['dashboardTools'],
     queryFn: () => base44.entities.Tool.list('-updated_date', 10000).then(r => r.filter(t => !t.is_deleted)),
     staleTime: 0,
-    refetchInterval: 30000,
+    refetchInterval: 60000,
   });
 
   const { containerRef, isPulling, pullDistance, PULL_THRESHOLD } = usePullToRefresh(
@@ -112,19 +112,19 @@ export default function Dashboard() {
   const { data: locations = [] } = useQuery({
     queryKey: ['locations'],
     queryFn: () => base44.entities.Location.list(),
-    refetchInterval: 30000,
+    refetchInterval: 120000,
   });
 
   const { data: teamMembers = [] } = useQuery({
     queryKey: ['teamMembers'],
     queryFn: () => base44.entities.TeamMember.list(),
-    refetchInterval: 30000,
+    refetchInterval: 120000,
   });
 
   const { data: recentTransfers = [] } = useQuery({
     queryKey: ['recentTransfers'],
     queryFn: () => base44.entities.Transfer.list('-transfer_date', 5),
-    refetchInterval: 30000,
+    refetchInterval: 60000,
   });
 
   const { data: user } = useQuery({
@@ -132,22 +132,29 @@ export default function Dashboard() {
     queryFn: () => base44.auth.me(),
   });
 
+  // Endast väntande/aktiva lån hämtas – nekade räknas på servern
   const { data: loanRequests = [] } = useQuery({
-    queryKey: ['loanRequests'],
-    queryFn: () => base44.entities.LoanRequest.list(),
-    refetchInterval: 30000,
+    queryKey: ['loanRequests', 'dashboard-active'],
+    queryFn: () => base44.entities.LoanRequest.filter({ status: { $in: ['pending', 'approved'] } }, '-created_date', 5000),
+    refetchInterval: 60000,
+  });
+
+  const { data: rejectedRequests = 0 } = useQuery({
+    queryKey: ['loanRequests', 'dashboard-rejected-count'],
+    queryFn: () => base44.entities.LoanRequest.count({ status: 'rejected' }),
+    refetchInterval: 120000,
   });
 
   const { data: workwearRequests = [] } = useQuery({
     queryKey: ['workwearRequestsPending'],
-    queryFn: () => base44.entities.WorkwearRequest.list(),
-    refetchInterval: 30000,
+    queryFn: () => base44.entities.WorkwearRequest.filter({ status: 'pending' }, '-created_date', 5000),
+    refetchInterval: 60000,
   });
 
   const { data: lokalvardRequests = [] } = useQuery({
     queryKey: ['lokalvardRequestsPending'],
-    queryFn: () => base44.entities.LokalvardArtikelRequest.list(),
-    refetchInterval: 30000,
+    queryFn: () => base44.entities.LokalvardArtikelRequest.filter({ status: { $in: ['pending', 'approved'] } }, '-created_date', 5000),
+    refetchInterval: 60000,
   });
 
   const { data: depSettings = [] } = useQuery({
@@ -261,7 +268,6 @@ export default function Dashboard() {
   const borrowedTools = user ? loanRequests.filter(r => r.destination_location_manager_email === user.email && r.status === 'approved').reduce((sum, r) => sum + r.tool_ids.length, 0) : 0;
   const activeLoans = loanRequests.filter(r => r.status === 'approved').length;
   const pendingRequests = loanRequests.filter(r => r.status === 'pending').length;
-  const rejectedRequests = loanRequests.filter(r => r.status === 'rejected').length;
 
   const pendingLoanCount = loanRequests.filter(r => r.status === 'pending').length;
   const pendingWorkwearCount = workwearRequests.filter(r => r.status === 'pending').length;
